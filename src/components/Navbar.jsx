@@ -1,12 +1,14 @@
+
 import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const navItems = [
   { name: "Home", href: "#hero" },
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
+  { name: "Journal", href: "#journal" },
   { name: "Projects", href: "#projects" },
+  { name: "University", href: "#university" },
+  { name: "About", href: "#about" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -16,76 +18,96 @@ export const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.screenY > 10);
+      setIsScrolled(window.scrollY > 20);
     };
 
     window.addEventListener("scroll", handleScroll);
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
   return (
     <nav
       className={cn(
-        "fixed w-full z-40 transition-all duration-300",
-        isScrolled ?  "py-3 bg-card/80 backdrop-blur-md shadow-xs"
-        : "py-5 bg-card"
+        "fixed top-0 left-0 w-full z-50 transition-all duration-300",
+        isScrolled
+          ? "py-3 bg-[#f8f7f2]/95 backdrop-blur-md shadow-sm"
+          : "py-5 bg-transparent"
       )}
     >
-      <div className="container flex items-center justify-between">
+      <div className="container max-w-7xl mx-auto px-6 flex items-center justify-between">
+
+        {/* Brand */}
         <a
-          className="text-xl font-bold text-primary flex items-center"
           href="#hero"
+          className={cn(
+            "flex flex-col transition-colors duration-300",
+            isScrolled ? "text-[#294638]" : "text-white"
+          )}
         >
-          <span className="relative z-10">
-            <span className="text-glow text-foreground"> Sarsha Paris </span>{" "}
-            Digital
+          <span className="text-xl font-semibold tracking-wide">
+            SARSHAPARIS
+          </span>
+
+          <span className="text-[9px] uppercase tracking-[0.25em] opacity-75">
+            Digital · Business · Agriculture
           </span>
         </a>
 
-        {/* desktop nav */}
-        <div className="hidden md:flex space-x-8">
-          {navItems.map((item, key) => (
+        {/* Desktop navigation */}
+        <div className="hidden lg:flex items-center gap-8">
+          {navItems.map((item) => (
             <a
-              key={key}
+              key={item.name}
               href={item.href}
-              className="text-foreground/80 hover:text-primary transition-colors duration-300"
+              className={cn(
+                "text-sm font-medium transition-colors duration-300",
+                isScrolled
+                  ? "text-[#405348] hover:text-[#8a9b7d]"
+                  : "text-white/85 hover:text-white"
+              )}
             >
               {item.name}
             </a>
           ))}
         </div>
 
-        {/* mobile nav */}
-
+        {/* Mobile menu button */}
         <button
           onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="md:hidden p-2 text-foreground z-50"
-          aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
+          className={cn(
+            "lg:hidden p-2 z-[60]",
+            isScrolled || isMenuOpen ? "text-[#294638]" : "text-white"
+          )}
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMenuOpen}
         >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}{" "}
+          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
 
+        {/* Mobile navigation */}
         <div
           className={cn(
-            "fixed inset-0 bg-background/95 backdroup-blur-md z-40 flex flex-col items-center justify-center",
-            "transition-all duration-300 md:hidden",
+            "fixed inset-0 bg-[#f8f7f2]/98 backdrop-blur-md z-50",
+            "flex flex-col items-center justify-center gap-8 lg:hidden",
+            "transition-all duration-300",
             isMenuOpen
               ? "opacity-100 pointer-events-auto"
               : "opacity-0 pointer-events-none"
           )}
         >
-          <div className="flex flex-col space-y-8 text-xl">
-            {navItems.map((item, key) => (
-              <a
-                key={key}
-                href={item.href}
-                className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {item.name}
-              </a>
-            ))}
-          </div>
+          {navItems.map((item) => (
+            <a
+              key={item.name}
+              href={item.href}
+              className="text-[#294638] text-2xl font-medium hover:text-[#8a9b7d] transition-colors"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {item.name}
+            </a>
+          ))}
         </div>
+
       </div>
     </nav>
   );
