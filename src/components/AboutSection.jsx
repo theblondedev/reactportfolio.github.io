@@ -1,86 +1,164 @@
-import { Briefcase, Code, User } from "lucide-react";
+import {
+  ArrowUpRight,
+  GraduationCap,
+  Sprout,
+  Download,
+} from "lucide-react";
 
 export const AboutSection = () => {
   return (
-    <section id="about" className="py-24 px-4 relative">
-      {" "}
-      <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-          About <span className="text-primary"> Me</span>
-        </h2>
+    <section
+      id="about"
+      className="py-24 md:py-32 bg-[#f7f5ef]"
+    >
+      <div className="container max-w-6xl mx-auto px-6">
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        {/* About me */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
+
+          {/* Personal photograph */}
+          <div className="aspect-[3/4] overflow-hidden rounded-2xl bg-[#e7e9dc]">
+            <img
+              src="/images/portfolioaboutsection (1).png"
+              alt="Sarsha Paris"
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </div>
+
+          {/* Introduction */}
           <div className="space-y-6">
-            <h3 className="text-2xl font-semibold">
-            Passionate About Quality Websites That Perform            </h3>
-
-            <p className="text-muted-foreground">
-            I’m a soon-to-be Bachelor of IT graduate with a growing passion for front-end development. I love creating interactive, user-friendly digital experiences that not only look great but feel seamless to use. <br /><br />Currently, I’m building my skills in React and modern web technologies, always learning by doing and taking on new challenges. Outside of coding, I enjoy creative projects and exploring how technology can simplify everyday life.<br /><br />
-
-As a frontend / product-focused engineer, I turn design mockups into responsive, interactive websites and provide ongoing support to keep them running at their best. Let’s work together to elevate your online presence.  </p>
-            <p className="text-muted-foreground">
-
+            <p className="text-sm uppercase tracking-[0.2em] text-[#294538]">
+              A little about me
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
-              <a href="#contact" className="cosmic-button">
-                {" "}
-                Get In Touch
+            <h2 className="text-3xl md:text-5xl font-semibold text-[#294538] leading-tight">
+              Curiosity has always been my driving force.
+            </h2>
+
+            <p className="text-[#59665e] leading-relaxed">
+              I'm an e-commerce and digital professional with
+              experience across online retail, platform
+              management, systems integration and digital
+              transformation.
+            </p>
+
+            <p className="text-[#59665e] leading-relaxed">
+              Alongside my professional career, I'm studying
+              software engineering, developing my technical
+              capabilities and exploring how technology can
+              solve real-world business challenges.
+            </p>
+
+            <p className="text-[#59665e] leading-relaxed">
+              Beyond technology, I have a genuine passion for
+              horses, livestock and agriculture. I'm particularly
+              interested in cattle production, agribusiness and
+              the opportunities technology presents for the
+              agricultural industry.
+            </p>
+
+            <p className="text-[#59665e] leading-relaxed">
+              This website is a space to bring those interests
+              together, share what I'm learning and document
+              the projects and experiences along the way.
+            </p>
+
+            {/* Links */}
+            <div className="flex flex-wrap items-center gap-6 pt-4">
+              <a
+                href="/about"
+                className="inline-flex items-center gap-2 bg-[#294538] text-white px-6 py-3 rounded-full hover:bg-[#3d5949] transition-colors"
+              >
+                More about me
+                <ArrowUpRight size={18} />
               </a>
 
               <a
-                
-
-               href="/sarsha-paris-cv.pdf" 
-               download
-                className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary/10 transition-colors duration-300"
+                href="/sarsha-paris-cv.pdf"
+                download
+                className="inline-flex items-center gap-2 text-[#294538] font-medium hover:underline underline-offset-4"
               >
+                <Download size={18} />
                 Download CV
               </a>
             </div>
           </div>
+        </div>
 
-          <div className="grid grid-cols-1 gap-6">
-            <div className="gradient-border p-6 card-hover">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <Code className="h-6 w-6 text-primary" />
-                </div>
-                <div className="text-left">
-                  <h4 className="font-semibold text-lg"> React Interface Development</h4>
-                  <p className="text-muted-foreground">
-                  A true lover of React, I focus on building dynamic and high-performance websites that deliver both form and function.                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="gradient-border p-6 card-hover">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <User className="h-6 w-6 text-primary" />
-                </div>
-                <div className="text-left">
-                  <h4 className="font-semibold text-lg">Ecommerce Strategy</h4>
-                  <p className="text-muted-foreground">
-                  With experience in ecommerce platforms, I optimize website functionality to boost sales, streamline user journeys, and drive business growth.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="gradient-border p-6 card-hover">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <Briefcase className="h-6 w-6 text-primary" />
-                </div>
+        {/* Education */}
+        <div className="mt-20 pt-12 border-t border-[#294538]/15">
 
-                <div className="text-left">
-                  <h4 className="font-semibold text-lg">Clean Component Architecture</h4>
-                  <p className="text-muted-foreground">
-                  I design front-end features with clear component structure, thoughtful state management, and maintainable logic that scales as projects grow.
-                                    </p>
-                </div>
-              </div>
-            </div>
+          <p className="text-sm uppercase tracking-[0.2em] text-[#294538] mb-4">
+            Continuous Learning
+          </p>
+
+          <h3 className="text-2xl md:text-3xl font-semibold text-[#294538] mb-8">
+            Always a student of something.
+          </h3>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            {/* Software Engineering */}
+            <article className="bg-[#e2e9e0] rounded-2xl p-7 md:p-8">
+              <GraduationCap
+                size={30}
+                className="text-[#294538] mb-5"
+              />
+
+              <p className="text-xs uppercase tracking-widest text-[#59665e] mb-3">
+                Currently studying
+              </p>
+
+              <h4 className="text-xl font-semibold text-[#294538] mb-2">
+                Bachelor of Information Technology
+              </h4>
+
+              <p className="text-[#59665e] mb-4">
+                Major in Software Engineering
+              </p>
+
+              <p className="text-sm text-[#59665e]">
+                Massey University · Expected completion 2027
+              </p>
+            </article>
+
+            {/* Agribusiness */}
+            <article className="bg-[#ece4d7] rounded-2xl p-7 md:p-8">
+              <Sprout
+                size={30}
+                className="text-[#294538] mb-5"
+              />
+
+              <p className="text-xs uppercase tracking-widest text-[#59665e] mb-3">
+                Future studies
+              </p>
+
+              <h4 className="text-xl font-semibold text-[#294538] mb-2">
+                Diploma of Agribusiness/Agriculture
+              </h4>
+
+              <p className="text-[#59665e] mb-4">
+                Agricultural business and enterprise management
+              </p>
+
+              <p className="text-sm text-[#59665e]">
+                Planned for 2027
+              </p>
+            </article>
+
           </div>
+
+          <div className="mt-8">
+            <a
+              href="/university"
+              className="inline-flex items-center gap-2 text-[#294538] font-medium hover:underline underline-offset-4"
+            >
+              Explore my academic journey
+              <ArrowUpRight size={18} />
+            </a>
+          </div>
+
         </div>
       </div>
     </section>

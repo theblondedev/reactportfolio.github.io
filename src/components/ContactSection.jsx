@@ -1,14 +1,12 @@
 import {
-  Instagram,
   Linkedin,
+  Github,
   Mail,
   MapPin,
-  Phone,
   Send,
-  Twitch,
-  Twitter,
+  ArrowUpRight,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
@@ -17,201 +15,213 @@ export const ContactSection = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (isSubmitting) return;
+
+    const form = e.currentTarget;
+
     setIsSubmitting(true);
-  
-    emailjs
-      .sendForm(
+
+    try {
+      await emailjs.sendForm(
         "service_8dxb1py",
         "template_8r9eprg",
-        e.target,
+        form,
         "wFOo4E9hYTabeS1Wx"
-      )
-      .then(
-        () => {
-          toast({
-            title: "Message sent!",
-            description: "Thank you for your message. I'll get back to you soon.",
-          });
-  
-          e.target.reset();
-        },
-        (error) => {
-          console.error(error);
-  
-          toast({
-            title: "Error",
-            description: "Failed to send message.",
-          });
-        }
-      )
-      .finally(() => setIsSubmitting(false));
-  
+      );
+
+      toast({
+        title: "Message sent!",
+        description:
+          "Thank you for reaching out. I'll get back to you soon.",
+      });
+
+      form.reset();
+    } catch (error) {
+      console.error(error);
+
+      toast({
+        title: "Unable to send message",
+        description:
+          "Please try again or contact me directly via email.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
+  const inputStyles =
+    "w-full px-4 py-3 rounded-lg border border-[#294538]/15 bg-white text-[#294538] placeholder:text-[#929b92] focus:outline-none focus:ring-2 focus:ring-[#294538]/40 transition-colors";
+
   return (
-    <section id="contact" className="py-24 px-4 relative bg-secondary/30">
-      <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-          Get In <span className="text-primary"> Touch</span>
-        </h2>
+    <section
+      id="contact"
+      className="py-24 md:py-32 bg-[#294538] text-white"
+    >
+      <div className="container max-w-6xl mx-auto px-6">
 
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-        Got products that need uploading to your website, need help managing your Shopify store, or want a simple Shopify site set up? I can make the process easy, fast, and stress-free so your online store looks great and runs smoothly.
-<br></br>
-<br></br>
-Have a project in mind and want to work with a junior developer who brings real-world business experience? I’m always excited to discuss new opportunities and collaborate on projects that make an impact.
-<br></br>
-<br></br>
-Feel free to reach out—I’d love to hear from you!   </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div className="space-y-8">
-            <h3 className="text-2xl font-semibold mb-6">
-              {" "}
-              Contact Information
-            </h3>
+          {/* Contact introduction */}
+          <div className="space-y-7">
 
-            <div className="space-y-6 justify-center">
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-full bg-primary/10 flex-shrink-0">
-                  <Mail className="h-6 w-6 text-primary" />{" "}
-                </div>
+            <p className="text-sm uppercase tracking-[0.2em] text-[#c5d3bd]">
+              Let's connect
+            </p>
 
-                <div>
-                   <div className="text-center md:text-left">
+            <h2 className="text-3xl md:text-5xl font-semibold leading-tight text-white">
+              Good things begin with a conversation.
+            </h2>
 
-                  <h4 className="font-medium"> Email</h4>
-                  <a
-                    href="mailto:sarshabryant@gmail.com"
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                  >
-                   sarshabryant@gmail.com
-                  </a>
-                </div>
+            <p className="text-[#e2e9e0] text-lg leading-relaxed">
+              I'm always interested in connecting with people
+              across e-commerce, technology and agriculture.
+            </p>
+
+            <p className="text-[#e2e9e0] leading-relaxed">
+              Whether it's a professional opportunity,
+              collaboration or simply a shared interest,
+              I'd love to hear from you.
+            </p>
+
+            {/* Contact information */}
+            <div className="space-y-5 pt-5">
+
+              <a
+                href="mailto:sarshabryant@gmail.com"
+                className="flex items-center gap-4 text-[#e2e9e0] hover:text-white transition-colors break-all"
+              >
+                <Mail size={21} className="shrink-0" />
+                sarshabryant@gmail.com
+              </a>
+
+              <div className="flex items-center gap-4 text-[#e2e9e0]">
+                <MapPin size={21} />
+                Brisbane, Australia
               </div>
-              </div>
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-full bg-primary/10 flex-shrink-0">
-                  <Phone className="h-6 w-6 text-primary" />{" "}
-                </div>
-                <div>
-                <div className="text-center md:text-left">
-                  <h4 className="font-medium"> Phone</h4>
-                  <a
-                    href="tel:+64 38527958"
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    043-852-7958
-                  </a>
-                </div>
-              </div>
-              </div>
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-full bg-primary/10">
-                  <MapPin className="h-6 w-6 text-primary" />{" "}
-                </div>
-                <div>
-                <div className="text-center md:text-left">
-                  <h4 className="font-medium"> Location</h4>
-                  <a className="text-muted-foreground hover:text-primary transition-colors">
-                    Brisbane, Australia
-                  </a>
-                </div>
-                </div>
-              </div>
+
             </div>
 
-            <div className="pt-8">
-              <h4 className="font-medium mb-4"> Connect With Me</h4>
-              <div className="flex space-x-4 justify-center">
-                <a href="https://www.linkedin.com/in/sarsha-p-ba2a15222/" target="_blank">
-                  <Linkedin />
-                </a>
-                
-                <a href="#" target="_blank">
-                  <Instagram />
-                </a>
-                
-              </div>
+            {/* Social links */}
+            <div className="flex flex-wrap gap-4 pt-4">
+
+              <a
+                href="https://www.linkedin.com/in/sarsha-p-ba2a15222/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/30 hover:bg-white/10 transition-colors"
+              >
+                <Linkedin size={18} />
+                LinkedIn
+                <ArrowUpRight size={15} />
+              </a>
+
+              <a
+                href="https://github.com/theblondedev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/30 hover:bg-white/10 transition-colors"
+              >
+                <Github size={18} />
+                GitHub
+                <ArrowUpRight size={15} />
+              </a>
+
             </div>
           </div>
 
-          <div
-            className="bg-card p-8 rounded-lg shadow-xs"
-           // onSubmit={handleSubmit}
-          >
-            <h3 className="text-2xl font-semibold mb-6"> Send a Message</h3>
+          {/* Contact form */}
+          <div className="bg-[#f7f5ef] text-[#294538] rounded-2xl p-7 md:p-10">
+
+            <h3 className="text-2xl font-semibold mb-2">
+              Send a message
+            </h3>
+
+            <p className="text-[#59665e] mb-8">
+              I'd love to hear what's on your mind.
+            </p>
 
             <form
-  name="contact"
- 
-  onSubmit={handleSubmit}
-  className="space-y-6"
->
+              name="contact"
+              onSubmit={handleSubmit}
+              className="space-y-6"
+            >
 
-<div>
-<label htmlFor="name" className="block text-sm font-medium mb-2" >
-                  {" "}
-                  Your Name
+              {/* Name */}
+              <div>
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-medium mb-2"
+                >
+                  Your name
                 </label>
+
                 <input
                   type="text"
                   id="name"
                   name="name"
+                  autoComplete="name"
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary"
-                  placeholder="Your Name..."
+                  placeholder="Full name"
+                  className={inputStyles}
                 />
               </div>
 
+              {/* Email */}
               <div>
                 <label
                   htmlFor="email"
                   className="block text-sm font-medium mb-2"
                 >
-                  {" "}
-                  Your Email
+                  Email address
                 </label>
+
                 <input
                   type="email"
                   id="email"
                   name="email"
+                  autoComplete="email"
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden foucs:ring-2 focus:ring-primary"
-                  placeholder="youremail@gmail.com"
+                  placeholder="Your email address"
+                  className={inputStyles}
                 />
               </div>
 
+              {/* Message */}
               <div>
                 <label
                   htmlFor="message"
                   className="block text-sm font-medium mb-2"
                 >
-                  {" "}
-                  Your Message
+                  Your message
                 </label>
+
                 <textarea
                   id="message"
                   name="message"
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden foucs:ring-2 focus:ring-primary resize-none"
-                  placeholder="Hello, I'm interested in getting you in to do some junior work..."
+                  rows={5}
+                  placeholder="Tell me a little about yourself or what you'd like to discuss..."
+                  className={`${inputStyles} resize-y`}
                 />
               </div>
 
+              {/* Submit button */}
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={cn(
-                  "cosmic-button w-full flex items-center justify-center gap-2"
-                )}
+                className="w-full inline-flex items-center justify-center gap-3 bg-[#294538] text-white px-6 py-3.5 rounded-full hover:bg-[#3d5949] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {isSubmitting ? "Sending..." : "Send Message"}
-                <Send size={16} />
+                {isSubmitting ? "Sending..." : "Send message"}
+                <Send size={17} />
               </button>
+
             </form>
           </div>
+
         </div>
       </div>
     </section>
