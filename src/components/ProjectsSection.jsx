@@ -1,52 +1,14 @@
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
-
-const projects = [
-  {
-    id: 1,
-    category: "Professional Experience",
-    title: "E-commerce Platform Migration",
-    description:
-      "Transitioning an established furniture retailer from a custom Magento platform to Shopify Plus, focusing on scalability, operational efficiency, customer experience and reducing ongoing development costs.",
-    image: "public/images/projectssectionmodiva.png",
-    tags: [
-      "Shopify Plus",
-      "Adobe Commerce",
-      "ERP Integration",
-      "Digital Strategy",
-    ],
-    demoUrl: "",
-    githubUrl: "",
-    slug: "ecommerce-platform-migration",
-  },
-  {
-    id: 2,
-    category: "Software Engineering",
-    title: "Airline Booking Application",
-    description:
-      "A full-stack web application designed to manage flight schedules, passengers and bookings, combining database design, application development and user experience.",
-    image: "public/images/projectssectionairlinebookingapp.png",
-    tags: ["Next.js", "React", "MongoDB", "REST APIs"],
-    demoUrl: "https://airlinebookingapp.vercel.app",
-    githubUrl: "",
-    slug: "airline-booking-application",
-  },
-  {
-    id: 3,
-    category: "Personal Project",
-    title: "Personal Finance & Expense Tracker",
-    description:
-      "An interactive personal finance dashboard designed to track income and expenses, visualise financial data and support better financial decision-making.",
-    image: "/images/reactimg.png",
-    tags: ["React", "CSS", "Data Visualisation"],
-    demoUrl: "https://incomeandexpensesreact.netlify.app/",
-    githubUrl:
-      "https://github.com/theblondedev/expense-tracker-react",
-    slug: "expense-tracker",
-  },
-];
+import { Link } from "react-router-dom";
+import { projects } from "../data/projects";
 
 export const ProjectsSection = () => {
+  const featuredProjects = projects
+    .filter((project) => project.featured)
+    .slice(0, 3);
+
   return (
+
     <section
       id="projects"
       className="py-24 md:py-32 bg-white"
@@ -71,31 +33,39 @@ export const ProjectsSection = () => {
 
         {/* Projects */}
         <div className="space-y-16 md:space-y-24">
-          {projects.map((project, index) => (
-            <article
+        {featuredProjects.map((project, index) => (            <article
               key={project.id}
               className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center"
             >
 
               {/* Project image */}
-              <div
-                className={`group aspect-[4/3] overflow-hidden rounded-2xl bg-[#f7f5ef]
-                  ${index % 2 !== 0 ? "md:order-2" : ""}
-                `}
-              >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
+            {/* Project image */}
+<figure
+  className={index % 2 !== 0 ? "md:order-2" : ""}
+>
+  <div className="group aspect-[4/3] overflow-hidden rounded-2xl bg-[#f7f5ef]">
+
+    <img
+      src={project.image}
+      alt={project.imageCaption || project.title}
+      loading="lazy"
+      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+    />
+
+  </div>
+
+  {project.imageCaption && (
+    <figcaption className="text-xs text-[#59665e] mt-3">
+      {project.imageCaption}
+    </figcaption>
+  )}
+
+</figure>
 
               {/* Project information */}
               <div className="space-y-5">
                 <p className="text-xs uppercase tracking-[0.15em] text-[#59665e]">
-                  0{index + 1} / {project.category}
-                </p>
+                0{index + 1} / {project.type}                </p>
 
                 <h3 className="text-2xl md:text-3xl font-semibold text-[#294538]">
                   {project.title}
@@ -119,13 +89,13 @@ export const ProjectsSection = () => {
 
                 {/* Project links */}
                 <div className="flex flex-wrap items-center gap-6 pt-3">
-                  <a
-                    href={`/projects/${project.slug}`}
-                    className="inline-flex items-center gap-2 font-medium text-[#294538] hover:underline underline-offset-4"
-                  >
-                    View project
-                    <ArrowUpRight size={17} />
-                  </a>
+                <Link
+  to={`/projects/${project.slug}`}
+  className="inline-flex items-center gap-2 font-medium text-[#294538] hover:underline underline-offset-4"
+>
+  View project
+  <ArrowUpRight size={17} />
+</Link>
 
                   {project.demoUrl && (
                     <a
@@ -158,13 +128,13 @@ export const ProjectsSection = () => {
 
         {/* View all projects */}
         <div className="flex justify-center mt-16">
-          <a
-            href="/projects"
-            className="inline-flex items-center gap-3 bg-[#294538] text-white px-7 py-3.5 rounded-full hover:bg-[#3d5949] transition-colors"
-          >
-            Explore all projects
-            <ArrowRight size={18} />
-          </a>
+        <Link
+  to="/projects"
+  className="inline-flex items-center gap-3 bg-[#294538] text-white px-7 py-3.5 rounded-full hover:bg-[#3d5949] transition-colors"
+>
+  Explore all projects
+  <ArrowRight size={18} />
+</Link>
         </div>
 
       </div>

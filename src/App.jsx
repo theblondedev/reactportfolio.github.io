@@ -6,6 +6,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Journal } from "./pages/Journal";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { JournalArticle } from "./pages/JournalArticle";
+import { Projects } from "./pages/Projects";
+
 
 function App() {
   return (
@@ -24,7 +26,7 @@ function App() {
             path="journal/:slug"
             element={<JournalArticle />}
           />
-
+          <Route path="projects" element={<Projects />} />
           <Route path="*" element={<NotFound />} />
 
         </Route>
