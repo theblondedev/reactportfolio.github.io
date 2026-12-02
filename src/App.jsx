@@ -1,20 +1,34 @@
-
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
+import { MainLayout } from "./layouts/MainLayout";
 import { Toaster } from "@/components/ui/toaster";
+import { Journal } from "./pages/Journal";
+import { ScrollToTop } from "./components/ScrollToTop";
+import { JournalArticle } from "./pages/JournalArticle";
 
 function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-background text-foreground">
-        <Toaster />
+     <ScrollToTop />
+      <Toaster />
 
-        <Routes>
-          <Route path="/" element={<Home />} />
+      <Routes>
+        <Route element={<MainLayout />}>
+
+          <Route index element={<Home />} />
+
+          <Route path="journal" element={<Journal />} />
+
+          <Route
+            path="journal/:slug"
+            element={<JournalArticle />}
+          />
+
           <Route path="*" element={<NotFound />} />
-        </Routes>
-      </div>
+
+        </Route>
+      </Routes>
     </BrowserRouter>
   );
 }
