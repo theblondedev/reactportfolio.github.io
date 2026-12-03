@@ -8,7 +8,8 @@ import { ScrollToTop } from "./components/ScrollToTop";
 import { JournalArticle } from "./pages/JournalArticle";
 import { Projects } from "./pages/Projects";
 import { ProjectDetail } from "./pages/ProjectDetail";
-
+import { University } from "./pages/University";
+import { About } from "./pages/About";
 
 function App() {
   return (
@@ -33,7 +34,10 @@ function App() {
             path="projects/:slug"
             element={<ProjectDetail />}
           />
+          <Route path="university" element={<University />} />
+        <Route path="about" element={<About />} />
         </Route>
+        
       </Routes>
     </BrowserRouter>
   );
