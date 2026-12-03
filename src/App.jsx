@@ -7,6 +7,7 @@ import { Journal } from "./pages/Journal";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { JournalArticle } from "./pages/JournalArticle";
 import { Projects } from "./pages/Projects";
+import { ProjectDetail } from "./pages/ProjectDetail";
 
 
 function App() {
@@ -28,7 +29,10 @@ function App() {
           />
           <Route path="projects" element={<Projects />} />
           <Route path="*" element={<NotFound />} />
-
+          <Route
+            path="projects/:slug"
+            element={<ProjectDetail />}
+          />
         </Route>
       </Routes>
     </BrowserRouter>
