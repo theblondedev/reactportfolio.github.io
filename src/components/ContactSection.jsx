@@ -122,7 +122,7 @@ export const ContactSection = ({ isContactPage = false }) => {  const { toast } 
             <div className="flex flex-wrap gap-4 pt-4">
 
               <a
-                href="https://www.linkedin.com/in/sarsha-p-ba2a15222/"
+                href="https://www.linkedin.com/in/sarsha-paris-ba2a15222/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/30 hover:bg-white/10 transition-colors"
