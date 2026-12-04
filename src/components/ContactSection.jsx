@@ -11,8 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
 
-export const ContactSection = () => {
-  const { toast } = useToast();
+export const ContactSection = ({ isContactPage = false }) => {  const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e) => {
@@ -58,35 +57,49 @@ export const ContactSection = () => {
 
   return (
     <section
-      id="contact"
-      className="py-24 md:py-32 bg-[#294538] text-white"
-    >
+    id="contact"
+    className={`bg-[#294538] text-white ${
+      isContactPage
+        ? "py-12 md:py-16"
+        : "py-24 md:py-32"
+    }`}
+  >
       <div className="container max-w-6xl mx-auto px-6">
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
 
           {/* Contact introduction */}
-          <div className="space-y-7">
+        
+{/* Contact introduction */}
+<div className="space-y-7">
 
-            <p className="text-sm uppercase tracking-[0.2em] text-[#c5d3bd]">
-              Let's connect
-            </p>
+  {!isContactPage && (
+    <p className="text-sm uppercase tracking-[0.2em] text-[#c5d3bd]">
+      Let's connect
+    </p>
+  )}
 
-            <h2 className="text-3xl md:text-5xl font-semibold leading-tight text-white">
-              Good things begin with a conversation.
-            </h2>
+  <h2 className="text-3xl md:text-5xl font-semibold leading-tight text-white">
+    {isContactPage
+      ? "Let's start something."
+      : "Good things begin with a conversation."}
+  </h2>
 
-            <p className="text-[#e2e9e0] text-lg leading-relaxed">
-              I'm always interested in connecting with people
-              across e-commerce, technology and agriculture.
-            </p>
+  <p className="text-[#e2e9e0] text-lg leading-relaxed">
+    {isContactPage
+      ? "You can reach me directly through the channels below or send me a message using the contact form."
+      : "I'm always interested in connecting with people across e-commerce, technology and agriculture."}
+  </p>
 
-            <p className="text-[#e2e9e0] leading-relaxed">
-              Whether it's a professional opportunity,
-              collaboration or simply a shared interest,
-              I'd love to hear from you.
-            </p>
+  {!isContactPage && (
+    <p className="text-[#e2e9e0] leading-relaxed">
+      Whether it's a professional opportunity,
+      collaboration or simply a shared interest,
+      I'd love to hear from you.
+    </p>
+  )}
 
+  
             {/* Contact information */}
             <div className="space-y-5 pt-5">
 

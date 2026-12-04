@@ -209,7 +209,7 @@ export const About = () => {
           <div className="flex flex-wrap gap-4">
 
             <Link
-              to="/#contact"
+              to="/contact"
               className="inline-flex items-center gap-2 bg-[#294538] text-white rounded-full px-6 py-3 hover:bg-[#365746] transition-colors"
             >
               Get in touch
