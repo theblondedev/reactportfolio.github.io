@@ -12,7 +12,15 @@ export const category = defineType({
       type: "string",
       validation: (Rule) => Rule.required(),
     }),
-
+    defineField({
+      name: "sortOrder",
+      title: "Display Order",
+      type: "number",
+      description: "Controls the category order on the website.",
+      initialValue: 0,
+      validation: (Rule) => Rule.required().integer().min(0),
+    }),
+    
     defineField({
       name: "slug",
       title: "Slug",

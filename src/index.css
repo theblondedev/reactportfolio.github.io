@@ -139,7 +139,7 @@
 .react-floating-layer {
   position: fixed;
   inset: 0;
-  top: var(--hero-height 100vh); /* this is important */
+  top: var(--hero-height, 100vh);
   z-index: -1;
   overflow: hidden;
   opacity: 0.25;

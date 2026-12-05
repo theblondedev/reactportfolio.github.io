@@ -1,12 +1,12 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 
-import { articles } from "../data/articles";
+import { useArticles } from "../hooks/useArticles";
+import { ArticleContent } from "../components/ArticleContent";
 import { ArticleCard } from "../components/ArticleCard";
 import { NotFound } from "./NotFound";
 
 import {
-    getVisibleArticles,
     getReadingTime,
     formatDate,
   } from "../lib/articleUtils";
@@ -14,14 +14,40 @@ import {
   export const JournalArticle = () => {
     const { slug } = useParams();
   
-    const visibleArticles = getVisibleArticles(articles);
+    const { articles, loading, error } = useArticles();
+  
+    if (loading) {
+      return (
+        <section className="min-h-screen bg-[#f7f5ef] pt-40 pb-24 text-center">
+          <p className="text-[#59665e]">
+            Loading article...
+          </p>
+        </section>
+      );
+    }
+  
+    if (error) {
+      return (
+        <section className="min-h-screen bg-[#f7f5ef] pt-40 pb-24 text-center">
+          <h2 className="text-2xl font-semibold text-[#294538] mb-4">
+            Unable to load article.
+          </h2>
+  
+          <Link
+            to="/journal"
+            className="text-[#294538] underline"
+          >
+            Back to journal
+          </Link>
+        </section>
+      );
+    }
   
     // Find the requested article
-    const article = visibleArticles.find(
+    const article = articles.find(
       (item) => item.slug === slug
     );
   
-    // Handle invalid or unpublished article URLs
     if (!article) {
       return <NotFound />;
     }
@@ -29,10 +55,9 @@ import {
     // Article metadata
     const readingTime = getReadingTime(article);
     const publishedDate = formatDate(article.publishedAt);
-    const isDraft = article.status === "draft";
   
     // Find related articles
-    const relatedArticles = visibleArticles
+    const relatedArticles = articles
       .filter((item) => item.id !== article.id)
       .sort(
         (a, b) =>
@@ -54,22 +79,6 @@ import {
           <ArrowLeft size={18} />
           Back to journal
         </Link>
-
-{/* Draft preview banner */}
-{import.meta.env.DEV && isDraft && (
-  <div className="max-w-3xl mx-auto mb-10 bg-[#ece4d7] border border-[#806b48]/15 rounded-xl px-6 py-4 text-center">
-
-    <p className="text-sm font-semibold text-[#806b48] mb-1">
-      Draft preview
-    </p>
-
-    <p className="text-sm text-[#806b48]">
-      This article is currently in development
-      and has not been published.
-    </p>
-
-  </div>
-)}
 
         <article>
 
@@ -125,8 +134,7 @@ import {
 
             <img
               src={article.image}
-              alt={article.title}
-              className="w-full h-full object-cover"
+              alt={article.imageAlt || article.title}              className="w-full h-full object-cover"
             />
 
           </div>
@@ -134,53 +142,7 @@ import {
           {/* Article content */}
           <div className="max-w-3xl mx-auto">
 
-            {article.content?.length > 0 ? (
-
-              article.content.map((section, index) => (
-                <section
-                  key={index}
-                  className="mb-12"
-                >
-
-                  <h2 className="text-2xl md:text-3xl font-semibold text-[#294538] mb-6">
-                    {section.heading}
-                  </h2>
-
-                  <div className="space-y-5">
-
-                    {section.paragraphs.map(
-                      (paragraph, paragraphIndex) => (
-                        <p
-                          key={paragraphIndex}
-                          className="text-lg text-[#59665e] leading-relaxed"
-                        >
-                          {paragraph}
-                        </p>
-                      )
-                    )}
-
-                  </div>
-
-                </section>
-              ))
-
-            ) : (
-
-              <div className="py-12 text-center">
-
-                <h2 className="text-2xl font-semibold text-[#294538] mb-4">
-                  Currently in the works.
-                </h2>
-
-                <p className="text-[#59665e] leading-relaxed">
-                  I'm still putting my thoughts together
-                  on this topic. Check back soon for the
-                  full article.
-                </p>
-
-              </div>
-
-            )}
+          <ArticleContent content={article.content} />
 
             {/* Article tags */}
             <div className="flex flex-wrap gap-3 mt-12">

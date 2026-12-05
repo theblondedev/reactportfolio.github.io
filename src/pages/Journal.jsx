@@ -1,21 +1,64 @@
 import { useState } from "react";
-import { articles, categories } from "../data/articles";
 import { ArticleCard } from "../components/ArticleCard";
-import { getVisibleArticles } from "../lib/articleUtils";
-
+import { useArticles } from "../hooks/useArticles";
+import { useCategories } from "../hooks/useCategories";
 
 export const Journal = () => {
   const [activeCategory, setActiveCategory] =
     useState("All articles");
 
-    const visibleArticles = getVisibleArticles(articles);
+  const { articles, loading, error } = useArticles();
+  const {
+    categories: cmsCategories,
+    loading: categoriesLoading,
+    error: categoriesError,
+  } = useCategories();
+  
+  const categories = [
+    "All articles",
+    ...cmsCategories.map((category) => category.title),
+  ];
 
-    const filteredArticles =
-      activeCategory === "All articles"
-        ? visibleArticles
-        : visibleArticles.filter(
-            (article) => article.category === activeCategory
-          );
+
+
+  const filteredArticles =
+    activeCategory === "All articles"
+      ? articles
+      : articles.filter(
+          (article) => article.category === activeCategory
+        );
+
+if (loading || categoriesLoading) {
+    return (
+      <section className="min-h-screen bg-[#f7f5ef] pt-40 pb-24 text-center">
+        <p className="text-[#59665e]">
+          Loading journal articles...
+        </p>
+      </section>
+    );
+  }
+
+  if (error || categoriesError) {
+    return (
+      <section className="min-h-screen bg-[#f7f5ef] pt-40 pb-24 text-center">
+        <h2 className="text-2xl font-semibold text-[#294538] mb-4">
+          Something went wrong.
+        </h2>
+
+        <p className="text-[#59665e]">
+          Unable to load journal articles.
+          Please try again shortly.
+        </p>
+
+        <button
+          onClick={() => window.location.reload()}
+          className="mt-6 text-[#294538] underline"
+        >
+          Try again
+        </button>
+      </section>
+    );
+  }
 
   return (
     <section className="min-h-screen bg-[#f7f5ef] pt-40 pb-24">
