@@ -7,7 +7,7 @@ export const projects = [
       slug: "ecommerce-platform-migration",
       description:
         "Transitioning an established furniture retailer from a custom Magento platform to Shopify Plus, focusing on scalability, operational efficiency, customer experience and reducing ongoing development costs.",
-      image: "/public/images/projectssectionmodiva.png",
+      image: "/images/projectssectionmodiva.png",
       imageCaption: "Illustrative imagery — Modiva Shopify theme.",
       featured: true,
       status: "completed",
