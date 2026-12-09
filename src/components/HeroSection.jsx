@@ -1,11 +1,12 @@
 
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center px-6 md:px-12 lg:px-20 bg-cover bg-center bg-no-repeat"
+      className="relative min-h-[40svh] md:min-h-[75svh] flex flex-col justify-center px-6 md:px-12 lg:px-20 pt-28 pb-12 md:pt-32 md:pb-14 bg-cover bg-center bg-no-repeat"
       style={{
         backgroundImage: `
           linear-gradient(
@@ -16,14 +17,11 @@ export const HeroSection = () => {
         `,
       }}
     >
-      <div className="container max-w-6xl mx-auto relative z-10">
-        <div className="max-w-4xl space-y-7">
+      <div className="w-full max-w-6xl mx-auto relative z-10">
+        <div className="max-w-4xl space-y-4 md:space-y-5">
 
-          <p className="text-sm md:text-base uppercase tracking-[0.25em] text-white/80 opacity-0 animate-fade-in">
-            E-commerce · Technology · Agriculture
-          </p>
-
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[1.08] text-white opacity-0 animate-fade-in-delay-1">
+          {/* Main heading */}
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1] text-white opacity-0 animate-fade-in-delay-1">
             Business minded.
             <br />
             Technology driven.
@@ -33,45 +31,35 @@ export const HeroSection = () => {
             </span>
           </h1>
 
-          <p className="text-lg md:text-xl leading-relaxed text-white/85 max-w-2xl opacity-0 animate-fade-in-delay-2">
-            I'm Sarsha — an e-commerce and digital professional
-            with a background in software engineering and a
-            growing interest in agriculture and AgTech.
-            Exploring how technology, data and business can
-            create practical solutions across industries.
+          {/* Introduction */}
+          <p className="text-base md:text-lg leading-relaxed text-white/85 max-w-2xl opacity-0 animate-fade-in-delay-2">
+            I'm Sarsha, an e-commerce and digital professional
+            combining commercial strategy, software engineering
+            and technology to create practical solutions that
+            drive business growth.
           </p>
 
-          <div className="flex flex-wrap items-center gap-5 pt-4 opacity-0 animate-fade-in-delay-3">
+          {/* Calls to action */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 md:gap-7 pt-3 opacity-0 animate-fade-in-delay-3">
 
-            <a
-              href="#interests"
-              className="inline-flex items-center gap-3 bg-[#e8ede3] text-[#263c30] px-7 py-3.5 rounded-full font-medium hover:bg-white transition-colors duration-300"
+            <Link
+              to="/projects"
+              className="inline-flex items-center justify-center gap-3 bg-[#e8ede3] text-[#263c30] px-6 md:px-7 py-3.5 rounded-full font-medium hover:bg-white transition-colors duration-300"
             >
-              Explore my interests
+              Explore my work
               <ArrowRight size={18} />
-            </a>
+            </Link>
 
-            <a
-              href="#about"
+            <Link
+              to="/about"
               className="text-white underline underline-offset-8 hover:text-[#c5d3bd] transition-colors"
             >
-              A little about me
-            </a>
+              Get to know me
+            </Link>
 
           </div>
         </div>
       </div>
-
-      <a
-        href="#interests"
-        aria-label="Scroll to explore"
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/75 hover:text-white transition-colors"
-      >
-        <span className="text-xs uppercase tracking-[0.2em]">
-          Discover more
-        </span>
-        <ArrowDown className="h-5 w-5 animate-bounce" />
-      </a>
     </section>
   );
 };

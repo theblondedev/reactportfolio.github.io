@@ -38,13 +38,12 @@ const interests = [
 
 export const InterestsSection = () => {
   return (
-    <section id="interests" className="py-24 md:py-32 bg-background">
+    <section id="interests" className="py-12 md:py-16 bg-background">
       <div className="container max-w-6xl mx-auto px-6">
 
         <div className="max-w-2xl mb-14">
           <p className="text-sm uppercase tracking-[0.2em] text-primary mb-4">
-            What I'm interested in
-          </p>
+          AREAS OF FOCUS          </p>
 
           <h2 className="text-3xl md:text-5xl font-semibold text-foreground leading-tight mb-5">
             Different industries.
