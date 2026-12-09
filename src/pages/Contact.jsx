@@ -1,9 +1,16 @@
+import { SEO } from "../components/SEO";
 import { ContactSection } from "../components/ContactSection";
 import { ContactOpportunities } from "../components/ContactOpportunities";
 
 export const Contact = () => {
   return (
     <div className="bg-[#f7f5ef] min-h-screen pt-32">
+
+      <SEO
+        title="Connect with Me"
+        description="Connect with Sarsha Paris for professional opportunities, digital projects and collaboration across e-commerce, software engineering, agriculture and AgTech."
+        path="/contact"
+      />
 
       {/* Page introduction */}
       <section className="max-w-6xl mx-auto px-6 pt-12 pb-16">

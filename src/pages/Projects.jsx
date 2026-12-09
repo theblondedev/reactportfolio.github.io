@@ -7,6 +7,8 @@ import {
 import { ProjectCard } from "../components/ProjectCard";
 import { FeaturedProject } from "../components/FeaturedProject";
 
+import { SEO } from "../components/SEO";
+
 export const Projects = () => {
   const [activeCategory, setActiveCategory] =
     useState("All projects");
@@ -32,6 +34,11 @@ export const Projects = () => {
   return (
     <section className="min-h-screen bg-[#f7f5ef] pt-40 pb-24">
 
+<SEO
+      title="E-commerce & Software Engineering Projects"
+      description="Explore my portfolio of e-commerce platform migrations, Shopify development, software engineering projects, web applications and practical digital solutions."
+      path="/projects"
+    />
       <div className="container max-w-6xl mx-auto px-6">
 
         {/* Page introduction */}

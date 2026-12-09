@@ -7,10 +7,20 @@ import {
 
 import { aboutInterests } from "../data/about";
 import { AboutInterestCard } from "../components/AboutInterestCard";
+import { SEO } from "../components/SEO";
+
 
 export const About = () => {
   return (
     <div className="bg-[#f7f5ef] min-h-screen pt-32 pb-24">
+      <SEO
+        title="About Me"
+        description="Meet Sarsha Paris, a Queensland-based e-commerce professional and software engineering student with a passion for agriculture, livestock and digital innovation."
+        path="/about"
+        image="/images/portfolioaboutsection (1).png"
+      />
+
+
 
       {/* Page introduction */}
       <section className="max-w-6xl mx-auto px-6 pt-12 pb-16">

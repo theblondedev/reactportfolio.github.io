@@ -2,6 +2,8 @@ import { useState } from "react";
 import { ArticleCard } from "../components/ArticleCard";
 import { useArticles } from "../hooks/useArticles";
 import { useCategories } from "../hooks/useCategories";
+import { SEO } from "../components/SEO";
+
 
 export const Journal = () => {
   const [activeCategory, setActiveCategory] =
@@ -28,9 +30,19 @@ export const Journal = () => {
           (article) => article.category === activeCategory
         );
 
+        const journalSEO = (
+          <SEO
+            title="Journal | Business, Technology & Agriculture"
+            description="Explore insights, experiences and lessons across e-commerce, software engineering, agriculture and AgTech as I share my continuous learning journey."
+            path="/journal"
+          />
+        ); 
+
 if (loading || categoriesLoading) {
     return (
       <section className="min-h-screen bg-[#f7f5ef] pt-40 pb-24 text-center">
+             {journalSEO}
+
         <p className="text-[#59665e]">
           Loading journal articles...
         </p>
@@ -41,6 +53,9 @@ if (loading || categoriesLoading) {
   if (error || categoriesError) {
     return (
       <section className="min-h-screen bg-[#f7f5ef] pt-40 pb-24 text-center">
+             {journalSEO}
+
+       
         <h2 className="text-2xl font-semibold text-[#294538] mb-4">
           Something went wrong.
         </h2>
@@ -62,6 +77,7 @@ if (loading || categoriesLoading) {
 
   return (
     <section className="min-h-screen bg-[#f7f5ef] pt-40 pb-24">
+      {journalSEO}
 
       <div className="container max-w-6xl mx-auto px-6">
 

@@ -5,6 +5,7 @@ import { useArticles } from "../hooks/useArticles";
 import { ArticleContent } from "../components/ArticleContent";
 import { ArticleCard } from "../components/ArticleCard";
 import { NotFound } from "./NotFound";
+import { SEO } from "../components/SEO";
 
 import {
     getReadingTime,
@@ -68,6 +69,16 @@ import {
 
   return (
     <div className="bg-[#f7f5ef] pt-32 md:pt-40 pb-24">
+ <SEO
+      title={article.title}
+      description={article.description}
+      path={`/journal/${article.slug}`}
+      image={article.image}
+      type="article"
+      author="Sarsha Paris"
+      publishedAt={article.publishedAt}
+    />
+
 
       <div className="container max-w-6xl mx-auto px-6">
 

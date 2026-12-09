@@ -124,7 +124,7 @@ year: "2026",
       slug: "airline-booking-application",
       description:
         "A full-stack web application designed to manage flight schedules, passengers and bookings, combining database design, application development and user experience.",
-      image: "/public/images/projectssectionairlinebookingapp.png",
+      image: "/images/projectssectionairlinebookingapp.png",
       featured: true,
       status: "completed",
       tags: [
