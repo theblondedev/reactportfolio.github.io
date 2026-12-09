@@ -7,16 +7,7 @@
   to = "/index.html"
   status = 200
 
-  [context.branch-deploy.environment]
-  VITE_NOINDEX = "true"
-
-[context.deploy-preview.environment]
-  VITE_NOINDEX = "true"
-
-[context.production.environment]
-  VITE_NOINDEX = "false"
-
-  [context.branch-deploy.environment]
+[context.branch-deploy.environment]
   VITE_NOINDEX = "true"
   VITE_ROBOTS = "noindex, follow"
 
